@@ -31,3 +31,7 @@ _(none)_
 - `AUDIT-011` status: `resolved`; phase: `cross-phase`; area: phase logs. Every phase now has a canonical log, an attempt directory, and manifest coverage enforced by compatibility-contract tests.
 - `AUDIT-003` status: `resolved`; phase: `07`; area: produce exactness. Produce advertised v0..=11 with full unit/integration proof (16 storage tests, 5 broker tests). Snappy encode added, frame-size bug fixed, batch-size validation added. Differential Java/librdkafka proof deferred to Phase 04/AUDIT-012. Idempotent/transactional semantics deferred to Phase 11/12.
 - `AUDIT-012` status: `resolved`; phase: `04`; area: differential Kafka lab. Stable Kafka 4.2 reference harness (`etc/differential/compose.kafka-4.2.yaml`), side-by-side Jansu broker launch, advertised-API differential tests (`differential_lab.rs`), Kafka CLI fixtures, CI artifact upload, justfile commands, and ledger-backed proof hooks now exist. Later semantic mismatches are owned by the phase that advertises or promotes the affected API.
+
+## Actions containment — 2026-12-12
+
+- `AUDIT-017` status: `resolved`; phase: `cross-phase`; area: CI infrastructure. User requires zero GitHub-hosted runner usage across all owned accounts. Public Dependabot cannot use self-hosted runners, so both version-update entries are temporarily paused with `open-pull-requests-limit: 0`. All other update options and security-alert settings are preserved. Restore only after dependency automation uses the owned xbabe0–xbabe4 fleet. This is operational containment, not Kafka compatibility proof.

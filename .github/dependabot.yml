@@ -1,11 +1,15 @@
+# Version updates paused: public Dependabot cannot use self-hosted runners.
+# Resume only after dependency updates use the owned xbabe0-xbabe4 fleet.
 version: 2
 updates:
   - package-ecosystem: "github-actions"
+    open-pull-requests-limit: 0
     directory: "/"
     schedule:
       interval: "daily"
     target-branch: "main"
   - package-ecosystem: "cargo"
+    open-pull-requests-limit: 0
     directory: "/"
     schedule:
       interval: "daily"

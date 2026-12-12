@@ -280,7 +280,7 @@
         "git diff --check"
       ],
       "residual_risks": [
-        "No API 23 version advertisement yet — needs Postgres/Turso epoch certification and failure-mode proof where ledger is gray.",
+        "No API 23 version advertisement yet \u2014 needs Postgres/Turso epoch certification and failure-mode proof where ledger is gray.",
         "Leader epoch truncation/recovery and transactional read-committed + LSO + aborted-txn integration remain unproven; returned-offset ListOffsets leader-epoch mapping now has dynostore earliest/latest regression proof.",
         "Fetch incremental sessions vs advertised max version, topic ID consistency across APIs, broader max-bytes parity, and Java/seek/timestamp differential workloads remain unproven."
       ]
@@ -468,6 +468,15 @@
       "residual_risks": [
         "Historical activity was not backfilled into a structured log."
       ]
+    }
+  ],
+  "cross_phase_attempts": [
+    {
+      "audit_item": "AUDIT-017",
+      "attempt_log": "phase-logs/attempts/cross-phase/20261212-094000-codex-actions-containment.md",
+      "canonical_log": "phase-logs/cross-phase-actions-containment.md.log",
+      "status": "resolved",
+      "scope": "Public Dependabot version-update pause only; owned replacement pending"
     }
   ]
 }

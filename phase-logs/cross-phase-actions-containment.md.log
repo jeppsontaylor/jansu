@@ -1,0 +1,44 @@
+## Date
+
+2026-12-12
+
+## Phase File
+
+AUDIT.md / AUDIT-017 (cross-phase)
+
+## Intent
+
+Pause public Dependabot version-update execution to satisfy the explicit no-hosted-runner requirement.
+
+## Files Touched
+
+- .github/dependabot.yml
+- AUDIT.md
+- phase-logs/attempts/cross-phase/20261212-094000-codex-actions-containment.md
+- phase-logs/cross-phase-actions-containment.md.log
+- phase-logs/index.json
+
+## Ledger Rows Touched
+
+None.
+
+## Tests Added
+
+None.
+
+## Verification Commands
+
+- Parse before/after YAML; require only updates[*].open-pull-requests-limit changes and every limit equals 0.
+- Verify exact source blob preimages before publication and exact remote file bytes after publication.
+- Preserve original bytes and Git history for guarded rollback.
+
+## Outcomes
+
+- YAML semantic scope check passed.
+- Only version-update limits change; unrelated source, schedules, and security-alert settings are preserved.
+- Atomic Git publication and remote readback are required.
+
+## Residual Risks
+
+- Dependency-update automation must be replaced on owned hardware before resuming schedules.
+- Application and protocol behavior were not changed or newly certified.
